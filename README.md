@@ -4,7 +4,7 @@ Clasificador lineal de opinión (Naive Bayes) que determina si una reseña de ci
 
 Trabajo realizado por **Lucas Arroyo Candal** y **Ana Sánchez** para la asignatura de Procesamiento de Lenguaje Natural (Grado en Lingüística y Lenguas Aplicadas, UCM). Mayo de 2026.
 
-\---
+---
 
 ## Resultados
 
@@ -29,16 +29,16 @@ Evaluación sobre el subcorpus de testeo (2.571 reseñas no vistas durante el en
 
 El modelo es ligeramente más conservador con la clase positiva: tiene mayor precisión al predecir "negativa" (0,88) pero mayor cobertura al predecir "positiva" (0,89). Es decir, falla más por marcar como positivas reseñas que no lo son (241 casos) que al revés (142).
 
-Tiempo total de ejecución: \~9 s (extracción de características: 5,6 s; entrenamiento: 1 s).
+Tiempo total de ejecución: ~9 s (extracción de características: 5,6 s; entrenamiento: 1 s).
 
-\---
+---
 
 ## Datos
 
 |Archivo|Contenido|
 |-|-|
-|`Opiniones\_positivas.txt`|12.834 reseñas positivas, una por línea|
-|`Opiniones\_negativas.txt`|12.873 reseñas negativas, una por línea|
+|`Opiniones_positivas.txt`|12.834 reseñas positivas, una por línea|
+|`Opiniones_negativas.txt`|12.873 reseñas negativas, una por línea|
 |`positivos.json`|2.006 palabras positivas del lexicón de opinión|
 |`negativos.json`|4.783 palabras negativas del lexicón de opinión|
 
@@ -48,12 +48,12 @@ Los archivos completos de reseñas (unos 31 MB) **no se incluyen en este reposit
 
 |Archivo de muestra|Contenido|
 |-|-|
-|`Opiniones\_positivas\_muestra.txt`|300 reseñas positivas (\~380 KB)|
-|`Opiniones\_negativas\_muestra.txt`|300 reseñas negativas (\~365 KB)|
+|`Opiniones_positivas_muestra.txt`|300 reseñas positivas (~380 KB)|
+|`Opiniones_negativas_muestra.txt`|300 reseñas negativas (~365 KB)|
 
 La muestra permite ejecutar el programa recién clonado el repositorio, sin descargar nada. Las métricas que produce son más bajas e inestables que las de la tabla de resultados —con 450 reseñas de entrenamiento, la corrección ronda el 70-77 % y varía bastante—, porque Naive Bayes necesita volumen para estimar bien las probabilidades. Las cifras de la sección *Resultados* corresponden al corpus completo.
 
-\---
+---
 
 ## Características
 
@@ -71,12 +71,12 @@ El extractor construye un vector de características por reseña. Se probaron oc
 ### Características más informativas
 
 ```
-      bigramas\_negativos = 2              negati : positi =  68.3 : 1.0
+      bigramas_negativos = 2              negati : positi =  68.3 : 1.0
            ultima(8/10")  = True          positi : negati =  53.6 : 1.0
-    bigrama(worst\_films)  = True          negati : positi =  51.1 : 1.0
+    bigrama(worst_films)  = True          negati : positi =  51.1 : 1.0
       contiene(superbly)  = True          positi : negati =  40.3 : 1.0
-     bigrama(worst\_film)  = True          negati : positi =  39.6 : 1.0
-       bigrama(avoid\_at)  = True          negati : positi =  32.4 : 1.0
+     bigrama(worst_film)  = True          negati : positi =  39.6 : 1.0
+       bigrama(avoid_at)  = True          negati : positi =  32.4 : 1.0
      negacion+neg(waste)  = True          negati : positi =  24.2 : 1.0
 ```
 
@@ -97,7 +97,7 @@ Durante la fase de ajuste se probaron y eliminaron por bajar la corrección:
 * Léxico de "pérdida de tiempo": redundante con el lexicón negativo, contaba dos veces lo mismo.
 * Última palabra solo si es negativa (sin efecto) y primera palabra aislada (ligero empeoramiento).
 
-\---
+---
 
 ## Análisis de errores
 
@@ -110,7 +110,7 @@ De los 664 errores sobre el subcorpus de prueba (3.856 reseñas), los patrones r
 
 El límite de fondo es el mismo en todos los casos: un modelo lineal sobre un lexicón genérico captura polaridad léxica, no estructura argumentativa ni intención del hablante.
 
-\---
+---
 
 ## Posibles mejoras
 
@@ -120,7 +120,7 @@ El límite de fondo es el mismo en todos los casos: un modelo lineal sobre un le
 * Eliminar palabras funcionales (`the`, `is`) del espacio de características.
 * Comparar con otros clasificadores (máxima entropía, árboles de decisión).
 
-\---
+---
 
 ## Uso
 
@@ -135,30 +135,30 @@ pip install nltk
 Renombra los archivos de muestra y ejecuta:
 
 ```bash
-cp Opiniones\_positivas\_muestra.txt Opiniones\_positivas.txt
-cp Opiniones\_negativas\_muestra.txt Opiniones\_negativas.txt
-python3 Clasificador\_Final\_Ana\_Lucas.py
+cp Opiniones_positivas_muestra.txt Opiniones_positivas.txt
+cp Opiniones_negativas_muestra.txt Opiniones_negativas.txt
+python3 Clasificador_Opinion_Ana_Sanchez_Lucas_Arroyo.py
 ```
 
 Tarda menos de un segundo. Sirve para comprobar que todo funciona y para leer la salida completa del programa, pero las métricas no son las de la tabla de resultados (ver *Datos*).
 
 ### Con el corpus completo
 
-Coloca `Opiniones\_positivas.txt` y `Opiniones\_negativas.txt` completos en la misma carpeta que el script, con una reseña por línea, y ejecútalo igual. Tarda unos 9 segundos.
+Coloca `Opiniones_positivas.txt` y `Opiniones_negativas.txt` completos en la misma carpeta que el script, con una reseña por línea, y ejecútalo igual. Tarda unos 9 segundos.
 
 El script recorre las cinco fases (datos, características, entrenamiento, análisis y evaluación) e imprime por consola las métricas, la matriz de confusión, los primeros errores y las características más informativas.
 
-\---
+---
 
 ## Fuentes y atribución
 
 El lexicón de opinión (`positivos.json`, `negativos.json`) no es de elaboración propia: corresponde al Opinion Lexicon de Hu y Liu, compuesto por 2.006 términos positivos y 4.783 negativos.
 
-> Hu, M. y Liu, B. (2004). "Mining and Summarizing Customer Reviews". \*Proceedings of the 10th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD-04)\*, Seattle, pp. 168–177.
+> Hu, M. y Liu, B. (2004). "Mining and Summarizing Customer Reviews". *Proceedings of the 10th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD-04)*, Seattle, pp. 168–177.
 
-Disponible también en NLTK como `nltk.corpus.opinion\_lexicon`.
+Disponible también en NLTK como `nltk.corpus.opinion_lexicon`.
 
-El corpus de reseñas tampoco es de elaboración propia. 
+El corpus de reseñas tampoco es de elaboración propia. *[Pendiente de confirmar la fuente.]*
 
 El código del clasificador, la ingeniería de características y el análisis sí son originales de los autores.
 
