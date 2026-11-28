@@ -1,0 +1,5 @@
+Opiniones_positivas.txt
+Opiniones_negativas.txt
+__pycache__/
+.venv/
+.DS_Store
